@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fillWidth="true" spacing="14" style="-fx-background-color: yellow;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="auction.server.ServerController">
+
+    <padding>
+        <javafx.geometry.Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Auction Server Control Panel" />
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130" prefWidth="140" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="30" />
+            <RowConstraints minHeight="30" />
+        </rowConstraints>
+
+        <Label text="Item Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="itemNameField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Starting Price (Rs):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="startingPriceField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+    </GridPane>
+
+    <HBox spacing="12">
+        <Button fx:id="startButton" onAction="#handleStart" prefWidth="140" style="-fx-background-color: green;" text="Start auction" />
+        <Button fx:id="endButton" onAction="#handleEnd" prefWidth="140" style="-fx-background-color: red;" text="End auction" />
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+    <Label fx:id="highestBidLabel" style="-fx-font-size: 13px;" />
+    <Label fx:id="highestBidderLabel" style="-fx-font-size: 13px;" />
+
+    <Label style="-fx-font-weight: bold;" text="Server Log:" />
+
+    <TextArea fx:id="logArea" editable="false" prefHeight="240" style="-fx-background-color: orange;" wrapText="true" VBox.vgrow="ALWAYS" />
+
+</VBox>
